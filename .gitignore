@@ -1,0 +1,12 @@
+*.db
+*.sqlite3
+*.html
+*_results.json
+*_coverage.json
+exports/
+node_modules/
+Smartdevice Exports/
+pipeline/raw/
+z_reference.json
+revalidation_manifest.json
+Self Reported Exports/

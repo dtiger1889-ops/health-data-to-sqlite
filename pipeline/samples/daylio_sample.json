@@ -1,0 +1,31 @@
+{
+  "_comment": "Invented sample in Daylio backup shape. Not anyone's real data. Used by check_tracker.mjs.",
+  "customMoods": [
+    { "id": 1, "mood_group_id": 1 },
+    { "id": 2, "mood_group_id": 2 },
+    { "id": 3, "mood_group_id": 3 },
+    { "id": 4, "mood_group_id": 4 },
+    { "id": 5, "mood_group_id": 5 }
+  ],
+  "tags": [
+    { "id": 1, "name": "friends" },
+    { "id": 2, "name": "partner" },
+    { "id": 3, "name": "work" },
+    { "id": 4, "name": "Weight Lifting" },
+    { "id": 5, "name": "cardio" },
+    { "id": 6, "name": "bad sleep" },
+    { "id": 7, "name": "party" },
+    { "id": 8, "name": "Movies & TV" },
+    { "id": 9, "name": "sick" }
+  ],
+  "entries": [
+    { "id": 101, "year": 2024, "month": 0, "day": 3, "datetime": 1704283200000, "mood": 2, "note": "", "tags": [3, 4] },
+    { "id": 102, "year": 2024, "month": 0, "day": 3, "datetime": 1704304800000, "mood": 1, "note": "", "tags": [1, 8] },
+    { "id": 103, "year": 2024, "month": 0, "day": 4, "datetime": 1704369600000, "mood": 3, "note": "sample note", "tags": [3, 6] },
+    { "id": 104, "year": 2024, "month": 0, "day": 5, "datetime": 1704456000000, "mood": 4, "note": "", "tags": [9] },
+    { "id": 105, "year": 2024, "month": 0, "day": 6, "datetime": 1704542400000, "mood": 1, "note": "", "tags": [2, 7, 5] },
+    { "id": 106, "year": 2024, "month": 0, "day": 7, "datetime": 1704628800000, "mood": 2, "note": "", "tags": [2, 8] },
+    { "id": 107, "year": 2024, "month": 0, "day": 8, "datetime": 1704715200000, "mood": 3, "note": "", "tags": [3] },
+    { "id": 108, "year": 2024, "month": 0, "day": 9, "datetime": 1704801600000, "mood": 5, "note": "", "tags": [6, 9] }
+  ]
+}
