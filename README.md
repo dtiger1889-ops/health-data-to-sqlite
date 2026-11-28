@@ -19,7 +19,7 @@ The pipeline runs in four stages. Every stage reads the output of the one before
 
 ### What you need
 
-- Node.js 22.5 or newer. No packages to install. Node uses its built-in SQLite driver and prints an "ExperimentalWarning: SQLite is an experimental feature" line. This is expected.
+- Node.js 22.13 or newer. No packages to install. Node uses its built-in SQLite driver and prints an "ExperimentalWarning: SQLite is an experimental feature" line. This is expected.
 - Your own app exports (mood tracker, wearable, symptom tracker). Raw data folders are git-ignored.
 - No accounts, no API keys, no cloud service. Everything runs on your own computer and your data never leaves it.
 
@@ -56,7 +56,7 @@ An agent that reads your export sees your health data. Use one you trust with it
 
 1. Read this section, then `pipeline/config/mood_tracker.mjs`: it says which mood app is plugged in and what your activities are called.
 2. Run `node pipeline/check_tracker.mjs`. With no argument it runs the mood adapter on the invented sample in `pipeline/samples/` and shows exactly what the pipeline will see. Point it at your own export (`node pipeline/check_tracker.mjs pipeline/raw/<your file>`) to see which of your activities matched a role and which did not.
-3. Run stages 2 and 3 (`node build.mjs`, then `node validate.mjs`, from `pipeline/`). Needs Node 22.5 or newer for the built-in SQLite; there are no npm dependencies.
+3. Run stages 2 and 3 (`node build.mjs`, then `node validate.mjs`, from `pipeline/`). Needs Node 22.13 or newer for the built-in SQLite; there are no npm dependencies.
 4. Pick an analysis from the list below. Each script's header comment states its question, its method, and its known limits.
 
 Other inputs (coordinates, medication ids, export folders) are environment variables, listed under "Environment variables" below.
