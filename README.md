@@ -33,7 +33,7 @@ Tested on Windows 11 with Node 24. Other platforms are untested for the collect 
 
 ### How you know it worked
 
-Run `node pipeline/check_tracker.mjs` with no argument. It uses an invented sample shipped in `pipeline/samples/`. Working output starts with `contract OK:` followed by entry and activity counts, then a list of daily facts, then a table of activity roles and the names it matched. An error naming the adapter or a missing file means the config or path is wrong.
+Run `node pipeline/check_tracker.mjs` with no argument. It uses an invented sample shipped in `pipeline/samples/`. Working output names the adapter and file it read, then a `contract OK:` line with entry and activity counts, then a list of daily facts, then a table of activity roles and the names it matched. An error naming the adapter or a missing file means the config or path is wrong.
 
 After a build, run from `pipeline/`:
 
