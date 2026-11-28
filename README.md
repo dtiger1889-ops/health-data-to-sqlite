@@ -1,8 +1,8 @@
-# health-etl-toolkit
+# health-data-to-sqlite
 
 ![The HTML dashboard built by dashboard.mjs: a daily mood calendar per year and monthly mood, anxiety, depressed and elevated lines. All data in this picture is invented.](assets/dashboard.png)
 
-ETL and analysis scripts for building a personal health database from consumer app exports: Daylio (mood), eMoods, Fitbit / Google Takeout, Sleep as Android, Health Connect, symptom trackers, and lab results you transcribe by hand from your lab reports (see "Labs and clinical events") — all loaded into one SQLite database (`health.db`) and analyzed with a set of Node (`.mjs`) scripts.
+Scripts that pull your health data out of the apps you already use and load it into one database you can query and chart: Daylio (mood), eMoods, Fitbit / Google Takeout, Sleep as Android, Health Connect, symptom trackers, and lab results you transcribe by hand from your lab reports (see "Labs and clinical events") — all loaded into one SQLite database (`health.db`) and analyzed with a set of Node (`.mjs`) scripts.
 
 **This repo ships code only.** No database, no exports, no analysis results — those stay wherever you keep your health data. Placeholders like `<YOUR_DRIVE_ACCOUNT>` and the `PATIENT` block in `export.mjs` mark where your values go.
 
