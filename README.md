@@ -6,7 +6,7 @@ Scripts that pull your health data out of the apps you already use and load it i
 
 **This repo ships code only.** No database, no exports, no analysis results — those stay wherever you keep your health data. Placeholders like `<YOUR_DRIVE_ACCOUNT>` and the `PATIENT` block in `export.mjs` mark where your values go.
 
-## How it works (read this first)
+## How it works
 
 The pipeline runs in four stages. Every stage reads the output of the one before it, so you can stop after any stage and inspect what it made.
 
@@ -186,7 +186,7 @@ Set them in the shell before running a script: `LAT_DEG=<your latitude> node pho
 
 Dead ends, results that did not hold up, and the reasons behind the main design choices are written up in [lessons/what-didnt-work.md](lessons/what-didnt-work.md) and [design/why-this-way.md](design/why-this-way.md), so the code comments can stick to what each script does.
 
-## Hard-won gotchas encoded in the scripts
+## Data quirks the scripts handle
 
 - Fitbit Takeout timestamps drift across DST; date handling is normalized at ingest
 - Device-transition boundaries (one wearable stops, another starts) create artificial trend breaks — the switch-over dates are set once in `pipeline/config/settings.mjs` instead of pretending the series is continuous
