@@ -15,6 +15,41 @@ The pipeline runs in four stages. Every stage reads the output of the one before
 | **3. Check** | `health.db` | `node validate.mjs` asserts the invariants the analyses rely on and exits non-zero if any break. On the very first build, run `node harden_z.mjs` once, then build again | A pass/fail report |
 | **4. Analyse and report** | `health.db` | Each analysis script answers one question and prints its result (some also save a `*_results.json` beside it). `dashboard.mjs` and `doctor_report.mjs` render HTML; `export.mjs` writes a FHIR bundle | Terminal output, `pipeline/exports/*.html`, results JSON |
 
+### What you need
+
+- Node.js 22.5 or newer. No packages to install. Node uses its built-in SQLite driver and prints an "ExperimentalWarning: SQLite is an experimental feature" line. This is expected.
+- Your own app exports (mood tracker, wearable, symptom tracker). Raw data folders are git-ignored.
+- No accounts, no API keys, no cloud service. Everything runs on your own computer and your data never leaves it.
+
+Optional:
+
+- PowerShell for the collect step (`extract.ps1`, `refresh_selfreport.ps1`), which is written for Windows. On other systems, place the JSON files in `pipeline/raw/` yourself.
+- `adb` only for `refresh_selfreport.ps1 -Pull`, which pulls exports off an Android phone.
+- Internet access only for `weather_fetch.mjs`, which calls the free Open-Meteo archive. No key needed.
+
+Tested on Windows 11 with Node 24. Other platforms are untested for the collect step.
+
+### How you know it worked
+
+Run `node pipeline/check_tracker.mjs` with no argument. It uses an invented sample shipped in `pipeline/samples/`. Working output starts with `contract OK:` followed by entry and activity counts, then a list of daily facts, then a table of activity roles and the names it matched. An error naming the adapter or a missing file means the config or path is wrong.
+
+After a build, run from `pipeline/`:
+
+- `node validate.mjs` exits with code 0 when every check passes. It exits non-zero, naming the failed check, when one breaks.
+- `node dashboard.mjs` writes `pipeline/exports/dashboard.html`, which you open in a browser.
+
+### Using it with an AI agent
+
+No agent is needed. This is plain scripts with no plugin, skill, or agent instructions.
+
+Where an agent can help: writing a new adapter for your mood tracker, or reading a script's header comment and explaining a result.
+
+Example request for writing an adapter:
+
+> Read `pipeline/adapters/_template.mjs` and `pipeline/config/mood_tracker.mjs`. Write an adapter for my `<your mood app>` export. Test it with `node pipeline/check_tracker.mjs <my export file>`. Do not upload the export anywhere or commit it.
+
+An agent that reads your export sees your health data. Use one you trust with it.
+
 **Where to start:**
 
 1. Read this section, then `pipeline/config/mood_tracker.mjs`: it says which mood app is plugged in and what your activities are called.
