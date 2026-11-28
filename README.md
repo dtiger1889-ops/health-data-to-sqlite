@@ -21,7 +21,7 @@ The pipeline runs in four stages. Every stage reads the output of the one before
 
 - Node.js 22.13 or newer. No packages to install. Node uses its built-in SQLite driver and prints an "ExperimentalWarning: SQLite is an experimental feature" line. This is expected.
 - Your own app exports (mood tracker, wearable, symptom tracker). Raw data folders are git-ignored.
-- No accounts, no API keys, no cloud service. Everything runs on your own computer and your data never leaves it.
+- No accounts, no API keys, no cloud service. Everything runs on your own computer and your health data never leaves it. The one exception is the optional weather step below, which sends your latitude, longitude, date range and time zone to Open-Meteo.
 
 Optional:
 
