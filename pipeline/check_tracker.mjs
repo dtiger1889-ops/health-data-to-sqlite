@@ -19,7 +19,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
 const dbFlag = args.indexOf('--db');
 const dbPath = dbFlag >= 0 ? args[dbFlag + 1] : ':memory:';
-const input = args.find((a, i) => !a.startsWith('--') && i !== dbFlag + 1) || join(here, 'samples', 'daylio_sample.json');
+const input = args.find((a, i) => !a.startsWith('--') && (dbFlag < 0 || i !== dbFlag + 1)) || join(here, 'samples', 'daylio_sample.json');
 
 const adapter = await loadAdapter();
 const raw = JSON.parse(readFileSync(resolve(input), 'utf8'));
